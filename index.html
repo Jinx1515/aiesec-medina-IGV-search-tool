@@ -158,13 +158,18 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:.9rem;border-
   var button = document.getElementById('musicToggle');
   if (!music || !button) return;
 
+  // The first click anywhere starts the music. Once the user pauses it,
+  // only the music button can start it again.
+  var hasStarted = false;
+  var manuallyPaused = false;
+
   function updateButton() {
     var playing = !music.paused;
     button.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    button.setAttribute('aria-label', playing ? 'Pause background music' : 'Music is paused');
+    button.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
     button.innerHTML = playing
       ? '<span aria-hidden="true">♫</span><span id="musicToggleLabel">Pause music</span>'
-      : '<span aria-hidden="true">♫</span><span id="musicToggleLabel">Music paused</span>';
+      : '<span aria-hidden="true">♫</span><span id="musicToggleLabel">Play music</span>';
   }
 
   function playMusic() {
@@ -181,17 +186,27 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:.9rem;border-
     updateButton();
   }
 
-  // Start/resume music after any user click on the page, except the music button.
+  // Start only once from a click elsewhere; never override a manual pause.
   document.addEventListener('click', function (event) {
     if (button.contains(event.target)) return;
-    playMusic();
+    if (!hasStarted && !manuallyPaused) {
+      hasStarted = true;
+      playMusic();
+    }
   }, true);
 
-  // The floating button is a dedicated pause control.
+  // The button toggles play/pause and is the only way to resume after pausing.
   button.addEventListener('click', function (event) {
     event.preventDefault();
     event.stopPropagation();
-    pauseMusic();
+    if (music.paused) {
+      manuallyPaused = false;
+      hasStarted = true;
+      playMusic();
+    } else {
+      manuallyPaused = true;
+      pauseMusic();
+    }
   });
 
   music.addEventListener('play', updateButton);
