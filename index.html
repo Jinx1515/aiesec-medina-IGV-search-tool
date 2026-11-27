@@ -158,10 +158,9 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:.9rem;border-
   var button = document.getElementById('musicToggle');
   if (!music || !button) return;
 
-  // The first click anywhere starts the music. Once the user pauses it,
-  // only the music button can start it again.
-  var hasStarted = false;
-  var manuallyPaused = false;
+  // The first click anywhere except the music button starts playback once.
+  // After that, only the music button can start/resume playback.
+  var firstPageClickHandled = false;
 
   function updateButton() {
     var playing = !music.paused;
@@ -186,27 +185,19 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:.9rem;border-
     updateButton();
   }
 
-  // Start only once from a click elsewhere; never override a manual pause.
   document.addEventListener('click', function (event) {
     if (button.contains(event.target)) return;
-    if (!hasStarted && !manuallyPaused) {
-      hasStarted = true;
-      playMusic();
-    }
+    if (firstPageClickHandled) return;
+    firstPageClickHandled = true;
+    playMusic();
   }, true);
 
-  // The button toggles play/pause and is the only way to resume after pausing.
   button.addEventListener('click', function (event) {
     event.preventDefault();
     event.stopPropagation();
-    if (music.paused) {
-      manuallyPaused = false;
-      hasStarted = true;
-      playMusic();
-    } else {
-      manuallyPaused = true;
-      pauseMusic();
-    }
+    firstPageClickHandled = true;
+    if (music.paused) playMusic();
+    else pauseMusic();
   });
 
   music.addEventListener('play', updateButton);
