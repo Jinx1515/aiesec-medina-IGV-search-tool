@@ -390,49 +390,94 @@ a, button, input, select, textarea, summary, [role="button"] {
   }
 </style>
 <style>
-/* Outings with Medina: animated horizontal carousel */
-#cities .out-carousel{position:relative;margin:0 -22px}
-#cities .out-track{display:flex;align-items:stretch;gap:22px;overflow-x:auto;overflow-y:hidden;padding:22px max(7vw,28px) 34px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+/* Outings with Medina: animated horizontal carousel (redesign: evening-sea stage) */
+#cities .out-carousel{--out-w:clamp(300px,74vw,940px);position:relative;margin:0 -22px;padding:30px 0 26px;border-radius:38px;overflow:hidden;color:#fff;background:radial-gradient(110% 80% at 92% 0%,rgba(14,165,233,.30),transparent 62%),radial-gradient(70% 60% at 0% 100%,rgba(29,111,232,.28),transparent 70%),linear-gradient(165deg,var(--ink),var(--navy))}
+#cities .out-track{position:relative;display:flex;align-items:stretch;gap:24px;overflow-x:auto;overflow-y:hidden;padding:12px max(16px,calc((100% - var(--out-w))/2)) 34px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
 #cities .out-track::-webkit-scrollbar{display:none}
-#cities .out-track .bardo-layout.out-slide{flex:0 0 clamp(290px,64vw,760px);display:flex;flex-direction:column;align-items:stretch;gap:20px;margin:0!important;padding:18px;scroll-snap-align:center;border-radius:30px;transform:scale(.88) translateY(10px);opacity:.5;filter:saturate(.6) blur(.4px);transform-origin:center;transition:transform .55s cubic-bezier(.22,.8,.26,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease}
-#cities .out-track .bardo-layout.out-slide.is-active{transform:scale(1) translateY(0);opacity:1;filter:none;box-shadow:0 30px 64px rgba(15,31,77,.22),0 0 0 2px rgba(29,111,232,.45)}
-#cities .out-track .bardo-layout.out-slide .bardo-video-wrap{order:0!important;width:100%;max-width:none;margin:0}
-#cities .out-track .outing-drive-video{border-radius:20px}
-#cities .out-track .bardo-copy{flex:1}
-#cities .out-track .bardo-layout.out-slide:not(.is-active) .outing-drive-video{pointer-events:none}
-/* copy animates in when a slide becomes active */
+#cities .out-track:focus-visible{box-shadow:inset 0 0 0 3px var(--gold)}
+
+/* slide */
+#cities .out-track .out-slide{flex:0 0 var(--out-w);display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:32px;align-items:stretch;padding:22px;scroll-snap-align:center;border:1px solid rgba(255,255,255,.12);border-radius:30px;background:rgba(255,255,255,.05);transform:scale(.9) translateY(12px);opacity:.42;filter:saturate(.6);transform-origin:center;transition:transform .6s cubic-bezier(.22,.8,.26,1),opacity .6s ease,filter .6s ease,border-color .6s ease,background .6s ease,box-shadow .6s ease;cursor:pointer}
+#cities .out-track .out-slide.is-active{transform:none;opacity:1;filter:none;border-color:rgba(244,197,66,.5);background:rgba(255,255,255,.08);box-shadow:0 34px 70px rgba(0,0,0,.38);cursor:auto}
+#cities .out-track .out-slide:not(.is-active) .outing-drive-video{pointer-events:none}
+
+#cities .out-media{display:flex;flex-direction:column;gap:18px;min-width:0}
+#cities .out-body{display:flex;flex-direction:column;gap:18px;min-width:0}
+#cities .out-video{position:relative;overflow:hidden;border-radius:20px;background:#050b1c;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+#cities .out-track .outing-drive-video{border-radius:0}
+
+#cities .out-track .out-slide .out-desc{margin:0;color:rgba(255,255,255,.8);font-size:1rem;line-height:1.65}
+
+/* header: the city name is the memorable thing */
+#cities .out-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+#cities .out-emoji{grid-row:1/3;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(244,197,66,.16);font-size:1.7rem;line-height:1}
+#cities .out-track .out-slide h3.out-city{margin:0;font-family:"Fraunces","Plus Jakarta Sans",Georgia,serif;font-weight:700;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.04;letter-spacing:-.02em;color:#fff}
+#cities .out-track .out-slide .out-tag{margin:4px 0 0;color:var(--gold);font-size:1rem;font-weight:700;line-height:1.3}
+
+/* highlights: ruled list instead of boxed pills */
+#cities .out-points{margin:0;padding:0;list-style:none;display:grid;border-bottom:1px solid rgba(255,255,255,.14)}
+#cities .out-points li{position:relative;padding:12px 0 12px 28px;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.9);font-size:.95rem;line-height:1.5}
+#cities .out-points li::before{content:"";position:absolute;left:3px;top:1.2em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+#cities .out-points li strong{color:#fff}
+
+#cities .out-track .out-slide .out-close{margin:0;font-family:"Fraunces","Plus Jakarta Sans",Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.4;color:#fff}
+#cities .out-track .out-slide .out-close strong{font-weight:inherit}
+#cities .out-cta{margin-top:auto;padding-top:4px}
+#cities .out-cta a{display:inline-flex;align-items:center;padding:13px 28px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(244,197,66,.28);transition:transform .2s,background .2s}
+#cities .out-cta a:hover{background:#ffd95e;transform:translateY(-2px)}
+#cities .out-cta a:focus-visible,#cities .out-arrow:focus-visible,#cities .out-dot:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* copy rises in when a slide becomes active */
 @keyframes outRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#cities .out-track .is-active .bardo-copy>*{animation:outRise .6s cubic-bezier(.22,.8,.26,1) both}
-#cities .out-track .is-active .bardo-copy>*:nth-child(2){animation-delay:.08s}
-#cities .out-track .is-active .bardo-copy>*:nth-child(3){animation-delay:.16s}
-#cities .out-track .is-active .bardo-copy>*:nth-child(4){animation-delay:.24s}
-#cities .out-track .is-active .bardo-copy>*:nth-child(5){animation-delay:.32s}
-#cities .out-track .is-active .bardo-copy>*:nth-child(n+6){animation-delay:.4s}
-/* carousel intro animation */
+#cities .out-track .is-active .out-body>*{animation:outRise .6s cubic-bezier(.22,.8,.26,1) both}
+#cities .out-track .is-active .out-body>*:nth-child(2){animation-delay:.1s}
+#cities .out-track .is-active .out-body>*:nth-child(3){animation-delay:.2s}
+#cities .out-track .is-active .out-body>*:nth-child(4){animation-delay:.3s}
+
+/* carousel intro: slides in from the right */
 #cities .out-carousel{opacity:0;transform:translateX(60px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.26,1)}
 #cities .out-carousel.in-view{opacity:1;transform:none}
-#cities .out-arrow{position:absolute;top:34%;z-index:5;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(10,18,48,.88);color:#fff;font-size:2rem;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(10,18,48,.35);transition:background .2s,transform .2s}
-#cities .out-arrow:hover{background:var(--primary);transform:scale(1.1)}
-#cities .out-arrow[disabled]{opacity:.3;pointer-events:none}
-#cities .out-prev{left:14px}#cities .out-next{right:14px}
-#cities .out-footer{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px}
-#cities .out-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#cities .out-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#c5d0ea;cursor:pointer;transition:width .4s cubic-bezier(.22,.8,.26,1),background .3s}
-#cities .out-dot.is-active{width:34px;background:linear-gradient(90deg,var(--primary),var(--sky))}
-#cities .out-count{font-weight:700;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
-#cities .out-count b{color:var(--primary)}
-#cities .out-hint{margin-top:12px;text-align:center;color:var(--muted);font-size:.66rem;font-weight:800;letter-spacing:.13em}
-@media(max-width:650px){
-  #cities .out-carousel{margin:0 -22px}
-  #cities .out-track{gap:12px;padding:16px 8vw 26px}
-  #cities .out-track .bardo-layout.out-slide{flex-basis:84vw;padding:12px;border-radius:24px;gap:14px}
-  #cities .out-arrow{width:38px;height:38px;font-size:1.6rem;top:22%}
-  #cities .out-prev{left:6px}#cities .out-next{right:6px}
+
+/* arrows */
+#cities .out-arrow{position:absolute;top:200px;z-index:5;display:grid;place-items:center;width:48px;height:48px;padding:0 0 3px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:2rem;line-height:1;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:background .2s,transform .2s,opacity .2s}
+#cities .out-arrow:hover{background:var(--gold);transform:scale(1.08)}
+#cities .out-arrow[disabled]{opacity:.25;pointer-events:none}
+#cities .out-prev{left:18px}#cities .out-next{right:18px}
+
+/* footer: destination tabs, counter, progress */
+#cities .out-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 max(16px,calc((100% - var(--out-w))/2))}
+#cities .out-dots{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:none}
+#cities .out-dots::-webkit-scrollbar{display:none}
+#cities .out-dot{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:transparent;color:rgba(255,255,255,.72);font:600 .86rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+#cities .out-dot:hover{border-color:rgba(255,255,255,.6);color:#fff}
+#cities .out-dot.is-active{background:#fff;border-color:#fff;color:var(--ink)}
+#cities .out-count{flex:none;font-weight:700;color:rgba(255,255,255,.65);font-size:.95rem;font-variant-numeric:tabular-nums}
+#cities .out-count b{color:var(--gold)}
+#cities .out-progress{height:3px;margin:18px max(16px,calc((100% - var(--out-w))/2)) 0;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+#cities .out-progress i{display:block;height:100%;transform-origin:left;transform:scaleX(.11);background:linear-gradient(90deg,var(--sky),var(--gold));transition:transform .7s cubic-bezier(.22,.8,.26,1)}
+#cities .out-hint{margin-top:14px;text-align:center;color:rgba(255,255,255,.55);font-size:.82rem}
+
+@media(max-width:860px){
+  #cities .out-carousel{--out-w:86vw}
+  #cities .out-track{gap:14px}
+  #cities .out-track .out-slide{display:flex;flex-direction:column;gap:16px;padding:14px;border-radius:24px}
+  #cities .out-media,#cities .out-body{display:contents}
+  #cities .out-video{order:1;border-radius:16px}
+  #cities .out-head{order:2}
+  #cities .out-emoji{width:46px;height:46px;font-size:1.4rem;flex:none}
+  #cities .out-track .out-slide h3.out-city{font-size:1.8rem}
+  #cities .out-track .out-slide .out-desc{order:4;font-size:.95rem}
+  #cities .out-points{order:5}
+  #cities .out-track .out-slide .out-close{order:6}
+  #cities .out-cta{order:7;margin-top:4px}
+  #cities .out-arrow{width:40px;height:40px;font-size:1.6rem;top:calc(12px + 14px + 22vw)}
+  #cities .out-prev{left:8px}#cities .out-next{right:8px}
+  #cities .out-footer{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
   #cities .out-track{scroll-behavior:auto}
-  #cities .out-track .bardo-layout.out-slide,#cities .out-carousel{transition:none}
-  #cities .out-track .is-active .bardo-copy>*{animation:none}
+  #cities .out-track .out-slide,#cities .out-carousel,#cities .out-progress i{transition:none}
+  #cities .out-track .is-active .out-body>*{animation:none}
   #cities .out-carousel{opacity:1;transform:none}
 }
 </style>
@@ -442,181 +487,199 @@ a, button, input, select, textarea, summary, [role="button"] {
 <div class="out-carousel" id="outCarousel">
 <button aria-label="Previous outing" class="out-arrow out-prev" type="button">‹</button>
 <div aria-label="Outings with Medina videos" class="out-track" tabindex="0">
-<div class="card bardo-layout out-slide" data-out-slide="" id="bardo">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1e0qdS5He2oaOWKLRzGSmWFvCpjjK3Npy/preview" title="AIESEC medina outing in Bardo"></iframe>
+<div class="out-slide" data-out-slide="" id="bardo" role="group" aria-roledescription="slide" aria-label="1 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1e0qdS5He2oaOWKLRzGSmWFvCpjjK3Npy/preview" title="AIESEC medina outing in Bardo"></iframe></div>
+<p class="out-desc">Get ready to explore one of Tunisia’s remarkable cultural landmarks! The Bardo Museum offers a fascinating journey through Tunisian history, art, and heritage. Discover its impressive collections, beautiful architecture, and the stories behind Tunisia’s rich past.</p>
 </div>
-<div class="bardo-copy">
-<div>
-<p class="eyebrow" style="color:var(--primary);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px">AIESEC medina · Tunisia</p>
-<h3>🏛️ Discover Bardo – A Journey Through History</h3>
-</div>
-<p>Get ready to explore one of Tunisia’s remarkable cultural landmarks! The Bardo Museum offers a fascinating journey through Tunisian history, art, and heritage. Discover its impressive collections, beautiful architecture, and the stories behind Tunisia’s rich past.</p>
-<h3>What to expect</h3>
-<ul class="bardo-highlights">
-<li><span>✓</span><span>Explore Tunisia’s cultural and historical heritage.</span></li>
-<li><span>✓</span><span>Discover remarkable artworks and archaeological collections.</span></li>
-<li><span>✓</span><span>Enjoy the museum’s beautiful historic surroundings.</span></li>
-<li><span>✓</span><span>Share an unforgettable cultural experience with AIESEC medina.</span></li>
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🏛️</span><h3 class="out-city">Bardo</h3><p class="out-tag">A Journey Through History</p></div>
+<ul class="out-points">
+<li>Explore Tunisia’s cultural and historical heritage.</li>
+<li>Discover remarkable artworks and archaeological collections.</li>
+<li>Enjoy the museum’s beautiful historic surroundings.</li>
+<li>Share an unforgettable cultural experience with AIESEC medina.</li>
 </ul>
-<p><strong>Come with us and discover the beauty of Tunisia! 🇹🇳</strong></p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close"><strong>Come with us and discover the beauty of Tunisia! 🇹🇳</strong></p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="bizerte">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1K2e69wH7unk0eqblcN0OwtOsR4t8Mph3/preview" title="AIESEC Medina outing video 2"></iframe>
+<div class="out-slide" data-out-slide="" id="bizerte" role="group" aria-roledescription="slide" aria-label="2 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1K2e69wH7unk0eqblcN0OwtOsR4t8Mph3/preview" title="AIESEC Medina outing video 2"></iframe></div>
+<p class="out-desc">Welcome to Bizerte, a beautiful coastal city in northern Tunisia where Mediterranean blue meets peaceful natural landscapes. From its lively seaside atmosphere to its scenic shores, Bizerte invites you to slow down, explore, and enjoy the beauty of the Tunisian coast.</p>
 </div>
-<div class="bardo-copy">
-<div>
-<p class="eyebrow" style="color:var(--primary);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px">AIESEC medina · Tunisia</p>
-<h3>🌊 Discover Bizerte – Where the Sea Meets Nature</h3>
-</div>
-<p>Welcome to Bizerte, a beautiful coastal city in northern Tunisia where Mediterranean blue meets peaceful natural landscapes. From its lively seaside atmosphere to its scenic shores, Bizerte invites you to slow down, explore, and enjoy the beauty of the Tunisian coast.</p>
-<h3>What to expect</h3>
-<ul class="bardo-highlights">
-<li><span>✓</span><span>Enjoy beautiful Mediterranean coastlines and refreshing sea views.</span></li>
-<li><span>✓</span><span>Discover charming seaside spots and the atmosphere of Bizerte’s old port.</span></li>
-<li><span>✓</span><span>Experience the meeting of coastal scenery, open spaces, and nature.</span></li>
-<li><span>✓</span><span>Share relaxing moments, explore together, and make unforgettable memories with AIESEC medina.</span></li>
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🌊</span><h3 class="out-city">Bizerte</h3><p class="out-tag">Where the Sea Meets Nature</p></div>
+<ul class="out-points">
+<li>Enjoy beautiful Mediterranean coastlines and refreshing sea views.</li>
+<li>Discover charming seaside spots and the atmosphere of Bizerte’s old port.</li>
+<li>Experience the meeting of coastal scenery, open spaces, and nature.</li>
+<li>Share relaxing moments, explore together, and make unforgettable memories with AIESEC medina.</li>
 </ul>
-<p><strong>Discover Bizerte with us, where every view brings you closer to nature! 🇹🇳</strong></p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close"><strong>Discover Bizerte with us, where every view brings you closer to nature! 🇹🇳</strong></p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
-</div><div class="card bardo-layout out-slide" data-out-slide="" id="carthage"><div class="bardo-video-wrap"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1k91blKSd7ouVkNG2tBWOUzbU6J2Q5Tzt/preview" title="AIESEC Medina outing video 4"></iframe></div><div class="bardo-copy"><p class="eyebrow">AIESEC medina · Tunisia</p><h3>🏛️ Discover Carthage – Where History Meets the Mediterranean</h3><p>Step into Carthage, one of the Mediterranean’s most fascinating historic destinations. Explore the legacy of an ancient civilization while enjoying beautiful coastal views and the timeless atmosphere of this iconic Tunisian city.</p><h4>What to expect</h4><ul class="bardo-highlights"><li>Explore the remarkable history and heritage of ancient Carthage.</li><li>Discover archaeological sites and stories from the Punic and Roman eras.</li><li>Enjoy stunning views across the Mediterranean coastline.</li><li>Share a memorable cultural adventure and discover Tunisia together with AIESEC medina.</li></ul><p>Walk through history, take in the sea views, and create unforgettable memories in Carthage! 🇹🇳</p></div></div><div class="card bardo-layout out-slide" data-out-slide="" id="djerba"><div class="bardo-video-wrap"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1X7Y3W6eth3CX5LcTBeyrIdA4Ug0keC50/preview" title="AIESEC Medina outing video 3"></iframe></div><div class="bardo-copy"><p class="eyebrow">AIESEC medina · Tunisia</p><h3>🌴 Discover Djerba – Island Life, Culture &amp; Sunshine</h3><p>Escape to Djerba, a beautiful island in southern Tunisia known for its warm atmosphere, sandy shores, and rich cultural traditions. From peaceful seaside moments to charming villages and local heritage, Djerba offers a special island experience.</p><h4>What to expect</h4><ul class="bardo-highlights"><li>Relax on beautiful beaches and enjoy the clear Mediterranean waters.</li><li>Discover traditional villages, local crafts, and the island’s unique architecture.</li><li>Experience Djerba’s rich cultural mix, welcoming atmosphere, and local flavours.</li><li>Enjoy unforgettable moments with friends while exploring the island with AIESEC medina.</li></ul><p>Discover the charm of island life and make memories that stay with you long after the journey! 🇹🇳</p></div></div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="douz">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1hl4WkVj8PAuXLORR7392RvYNaajcou-j/preview" title="AIESEC medina outing in Douz"></iframe>
 </div>
-<div class="bardo-copy">
-<p class="eyebrow">AIESEC medina · Tunisia</p>
-<h3>🏜️ Discover Douz – Gateway to the Sahara</h3>
-<p>Discover Douz, a remarkable destination in southern Tunisia where the edge of the Sahara opens onto endless golden dunes. Known for its desert landscapes and warm southern atmosphere, Douz offers a chance to experience a different side of Tunisia, rich in tradition, adventure, and unforgettable scenery.</p>
-<h4>What to expect</h4>
-<ul class="bardo-highlights">
+<div class="out-slide" data-out-slide="" id="carthage" role="group" aria-roledescription="slide" aria-label="3 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1k91blKSd7ouVkNG2tBWOUzbU6J2Q5Tzt/preview" title="AIESEC Medina outing video 4"></iframe></div>
+<p class="out-desc">Step into Carthage, one of the Mediterranean’s most fascinating historic destinations. Explore the legacy of an ancient civilization while enjoying beautiful coastal views and the timeless atmosphere of this iconic Tunisian city.</p>
+</div>
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🏛️</span><h3 class="out-city">Carthage</h3><p class="out-tag">Where History Meets the Mediterranean</p></div>
+<ul class="out-points">
+<li>Explore the remarkable history and heritage of ancient Carthage.</li>
+<li>Discover archaeological sites and stories from the Punic and Roman eras.</li>
+<li>Enjoy stunning views across the Mediterranean coastline.</li>
+<li>Share a memorable cultural adventure and discover Tunisia together with AIESEC medina.</li>
+</ul>
+<p class="out-close">Walk through history, take in the sea views, and create unforgettable memories in Carthage! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
+</div>
+</div>
+<div class="out-slide" data-out-slide="" id="djerba" role="group" aria-roledescription="slide" aria-label="4 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1X7Y3W6eth3CX5LcTBeyrIdA4Ug0keC50/preview" title="AIESEC Medina outing video 3"></iframe></div>
+<p class="out-desc">Escape to Djerba, a beautiful island in southern Tunisia known for its warm atmosphere, sandy shores, and rich cultural traditions. From peaceful seaside moments to charming villages and local heritage, Djerba offers a special island experience.</p>
+</div>
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🌴</span><h3 class="out-city">Djerba</h3><p class="out-tag">Island Life, Culture &amp; Sunshine</p></div>
+<ul class="out-points">
+<li>Relax on beautiful beaches and enjoy the clear Mediterranean waters.</li>
+<li>Discover traditional villages, local crafts, and the island’s unique architecture.</li>
+<li>Experience Djerba’s rich cultural mix, welcoming atmosphere, and local flavours.</li>
+<li>Enjoy unforgettable moments with friends while exploring the island with AIESEC medina.</li>
+</ul>
+<p class="out-close">Discover the charm of island life and make memories that stay with you long after the journey! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
+</div>
+</div>
+<div class="out-slide" data-out-slide="" id="douz" role="group" aria-roledescription="slide" aria-label="5 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1hl4WkVj8PAuXLORR7392RvYNaajcou-j/preview" title="AIESEC medina outing in Douz"></iframe></div>
+<p class="out-desc">Discover Douz, a remarkable destination in southern Tunisia where the edge of the Sahara opens onto endless golden dunes. Known for its desert landscapes and warm southern atmosphere, Douz offers a chance to experience a different side of Tunisia, rich in tradition, adventure, and unforgettable scenery.</p>
+</div>
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🏜️</span><h3 class="out-city">Douz</h3><p class="out-tag">Gateway to the Sahara</p></div>
+<ul class="out-points">
 <li>Admire the vast Sahara landscapes and beautiful golden sand dunes.</li>
 <li>Experience the unique atmosphere of a traditional desert town.</li>
 <li>Discover local culture, southern Tunisian traditions, and hospitality.</li>
 <li>Share an unforgettable adventure and create lasting memories with AIESEC medina.</li>
 </ul>
-<p>Step into the magic of the Sahara, explore the beauty of the south, and make memories beyond the ordinary! 🇹🇳</p>
+<p class="out-close">Step into the magic of the Sahara, explore the beauty of the south, and make memories beyond the ordinary! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="hammamet">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1y-clMNWYk4xrRfHlsPMv1YgC7y24fSw-/preview" title="AIESEC medina outing in Hammamet"></iframe>
+<div class="out-slide" data-out-slide="" id="hammamet" role="group" aria-roledescription="slide" aria-label="6 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1y-clMNWYk4xrRfHlsPMv1YgC7y24fSw-/preview" title="AIESEC medina outing in Hammamet"></iframe></div>
+<p class="out-desc">Welcome to Hammamet, one of Tunisia’s most loved seaside destinations. With its beautiful beaches, inviting Mediterranean waters, and lively old town, Hammamet is the perfect place to enjoy the coast, discover local culture, and share unforgettable moments.</p>
 </div>
-<div class="bardo-copy">
-<p class="eyebrow">AIESEC medina · Tunisia</p>
-<h3>☀️ Discover Hammamet – Sun, Sea &amp; Tunisian Charm</h3>
-<p>Welcome to Hammamet, one of Tunisia’s most loved seaside destinations. With its beautiful beaches, inviting Mediterranean waters, and lively old town, Hammamet is the perfect place to enjoy the coast, discover local culture, and share unforgettable moments.</p>
-<h4>What to expect</h4>
-<ul class="bardo-highlights">
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">☀️</span><h3 class="out-city">Hammamet</h3><p class="out-tag">Sun, Sea &amp; Tunisian Charm</p></div>
+<ul class="out-points">
 <li>Relax along sandy beaches and enjoy the sparkling Mediterranean Sea.</li>
 <li>Explore the charming Medina, traditional streets, and local markets.</li>
 <li>Discover the atmosphere of the historic Kasbah and the marina.</li>
 <li>Enjoy time with friends, experience Tunisian hospitality, and create lasting memories with AIESEC medina.</li>
 </ul>
-<p>Discover Hammamet with us — where sunny days, coastal beauty, and local culture come together! 🇹🇳</p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close">Discover Hammamet with us — where sunny days, coastal beauty, and local culture come together! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="mahdia">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1mOwAsOx9bBbVUVoSwpaMyZn7vlRO-zgp/preview" title="AIESEC medina outing in Mahdia"></iframe>
+<div class="out-slide" data-out-slide="" id="mahdia" role="group" aria-roledescription="slide" aria-label="7 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1mOwAsOx9bBbVUVoSwpaMyZn7vlRO-zgp/preview" title="AIESEC medina outing in Mahdia"></iframe></div>
+<p class="out-desc">Welcome to Mahdia, a beautiful coastal city known for its turquoise waters, peaceful beaches, and rich history. From its charming old town to its scenic seaside views, Mahdia offers the perfect setting to discover Tunisian culture, enjoy the Mediterranean, and make unforgettable memories.</p>
 </div>
-<div class="bardo-copy">
-<p class="eyebrow">AIESEC medina · Tunisia</p>
-<h3>🌊 Discover Mahdia – Where History Meets the Sea</h3>
-<p>Welcome to Mahdia, a beautiful coastal city known for its turquoise waters, peaceful beaches, and rich history. From its charming old town to its scenic seaside views, Mahdia offers the perfect setting to discover Tunisian culture, enjoy the Mediterranean, and make unforgettable memories.</p>
-<h4>What to expect</h4>
-<ul class="bardo-highlights">
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🌊</span><h3 class="out-city">Mahdia</h3><p class="out-tag">Where History Meets the Sea</p></div>
+<ul class="out-points">
 <li>Enjoy the clear waters and sandy beaches along Mahdia’s Mediterranean coastline.</li>
 <li>Explore the historic Medina, the Skifa El Kahla gate, and traditional streets.</li>
 <li>Discover the old harbour, local fishing culture, and beautiful seaside scenery.</li>
 <li>Share authentic experiences, meet new people, and create lasting memories with AIESEC medina.</li>
 </ul>
-<p>Discover Mahdia with us — a place where coastal beauty, history, and warm Tunisian hospitality come together! 🇹🇳</p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close">Discover Mahdia with us — a place where coastal beauty, history, and warm Tunisian hospitality come together! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="kairouan">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1ZMiOrrM12QByMmTU3iMkuvQtw_7aZZIT/preview" title="AIESEC Medina outing in Kairouan"></iframe>
+<div class="out-slide" data-out-slide="" id="kairouan" role="group" aria-roledescription="slide" aria-label="8 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1ZMiOrrM12QByMmTU3iMkuvQtw_7aZZIT/preview" title="AIESEC Medina outing in Kairouan"></iframe></div>
+<p class="out-desc">Step into Kairouan, one of Tunisia’s most historic cities and a place where remarkable architecture, lively streets, and local traditions come together. Discover the city’s unique atmosphere and experience its rich cultural heritage with AIESEC Medina.</p>
 </div>
-<div class="bardo-copy">
-<h3>🏛️ Discover Kairouan – The Heart of Tunisia</h3>
-<p>Step into Kairouan, one of Tunisia’s most historic cities and a place where remarkable architecture, lively streets, and local traditions come together. Discover the city’s unique atmosphere and experience its rich cultural heritage with AIESEC Medina.</p>
-<ul class="bardo-highlights">
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🏛️</span><h3 class="out-city">Kairouan</h3><p class="out-tag">The Heart of Tunisia</p></div>
+<ul class="out-points">
 <li><strong>Historic Medina:</strong> Wander through traditional streets, souks, and beautiful old architecture.</li>
 <li><strong>Great Mosque:</strong> Admire one of the city’s most celebrated historic landmarks.</li>
 <li><strong>Local crafts:</strong> Discover Kairouan’s famous carpets, artisan workshops, and authentic markets.</li>
 <li><strong>Tunisian hospitality:</strong> Enjoy local flavours, warm encounters, and memorable moments with the community.</li>
 </ul>
-<p>Discover Kairouan with us — a city full of history, culture, and unforgettable experiences! 🇹🇳</p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close">Discover Kairouan with us — a city full of history, culture, and unforgettable experiences! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="monastir">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1V3QugQf96EB3Jm3hKAkUaQ0dmKQqwyNf/preview" title="AIESEC Medina outing in Monastir"></iframe>
+<div class="out-slide" data-out-slide="" id="monastir" role="group" aria-roledescription="slide" aria-label="9 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1V3QugQf96EB3Jm3hKAkUaQ0dmKQqwyNf/preview" title="AIESEC Medina outing in Monastir"></iframe></div>
+<p class="out-desc">Discover Monastir, a beautiful seaside city where Mediterranean views meet centuries of history. From its welcoming waterfront to its remarkable heritage, Monastir offers a relaxing and memorable Tunisian escape.</p>
 </div>
-<div class="bardo-copy">
-<p class="eyebrow">AIESEC Medina · Tunisia</p>
-<h3>🌊 Discover Monastir – Coastal Beauty &amp; History</h3>
-<p>Discover Monastir, a beautiful seaside city where Mediterranean views meet centuries of history. From its welcoming waterfront to its remarkable heritage, Monastir offers a relaxing and memorable Tunisian escape.</p>
-<h4>What to expect</h4>
-<ul class="bardo-highlights">
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">🌊</span><h3 class="out-city">Monastir</h3><p class="out-tag">Coastal Beauty &amp; History</p></div>
+<ul class="out-points">
 <li>Enjoy the Mediterranean coastline, sandy beaches, and refreshing sea views.</li>
 <li>Explore the historic Ribat and discover the city’s rich heritage.</li>
 <li>Visit the marina and enjoy the lively atmosphere along the waterfront.</li>
 <li>Experience local culture, warm hospitality, and memorable moments with AIESEC Medina.</li>
 </ul>
-<p>Discover Monastir with us — a wonderful blend of sea, culture, and unforgettable experiences! 🇹🇳</p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close">Discover Monastir with us — a wonderful blend of sea, culture, and unforgettable experiences! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="sidi-bou-said">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1nCZuP_RA7YEf4feeFuECJM-rtvTyLljs/preview" title="AIESEC Medina outing in Sidi Bou Said"></iframe>
+<div class="out-slide" data-out-slide="" id="sidi-bou-said" role="group" aria-roledescription="slide" aria-label="10 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1nCZuP_RA7YEf4feeFuECJM-rtvTyLljs/preview" title="AIESEC Medina outing in Sidi Bou Said"></iframe></div>
+<p class="out-desc">Discover the enchanting village of Sidi Bou Said, famous for its blue doors, whitewashed houses, and breathtaking views over the Mediterranean. Wander through its picturesque streets, enjoy its artistic atmosphere, and experience one of Tunisia’s most iconic destinations.</p>
 </div>
-<div class="bardo-copy">
-<h3>💙 Discover Sidi Bou Said – Blue &amp; White Charm</h3>
-<p>Discover the enchanting village of Sidi Bou Said, famous for its blue doors, whitewashed houses, and breathtaking views over the Mediterranean. Wander through its picturesque streets, enjoy its artistic atmosphere, and experience one of Tunisia’s most iconic destinations.</p>
-<h4>What to expect</h4>
-<ul class="bardo-highlights">
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">💙</span><h3 class="out-city">Sidi Bou Said</h3><p class="out-tag">Blue &amp; White Charm</p></div>
+<ul class="out-points">
 <li>Stroll through charming blue-and-white streets and admire the traditional architecture.</li>
 <li>Enjoy panoramic views of the Mediterranean from the village’s scenic viewpoints.</li>
 <li>Explore local cafés, art galleries, handicrafts, and unique souvenir shops.</li>
 <li>Share a memorable cultural outing and discover the beauty of Tunisia with AIESEC Medina.</li>
 </ul>
-<p>Discover Sidi Bou Said with us — a picture-perfect escape filled with culture, colour, and unforgettable views! 🇹🇳</p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close">Discover Sidi Bou Said with us — a picture-perfect escape filled with culture, colour, and unforgettable views! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
-<div class="card bardo-layout out-slide" data-out-slide="" id="sousse">
-<div class="bardo-video-wrap">
-<iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1y6AYuG6UsgWOktMbDMENnfNQ1LGhMrqR/preview" title="AIESEC Medina outing in Sousse"></iframe>
+<div class="out-slide" data-out-slide="" id="sousse" role="group" aria-roledescription="slide" aria-label="11 of 11">
+<div class="out-media">
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1y6AYuG6UsgWOktMbDMENnfNQ1LGhMrqR/preview" title="AIESEC Medina outing in Sousse"></iframe></div>
+<p class="out-desc">Explore Sousse, a lively coastal city where beautiful beaches, a vibrant marina, and centuries of history come together. Discover its welcoming atmosphere and enjoy a memorable experience on Tunisia’s Mediterranean coast.</p>
 </div>
-<div class="bardo-copy">
-<h3>☀️ Discover Sousse – The Pearl of the Sahel</h3>
-<p>Explore Sousse, a lively coastal city where beautiful beaches, a vibrant marina, and centuries of history come together. Discover its welcoming atmosphere and enjoy a memorable experience on Tunisia’s Mediterranean coast.</p>
-<h4>What to expect</h4>
-<ul class="bardo-highlights">
+<div class="out-body">
+<div class="out-head"><span class="out-emoji" aria-hidden="true">☀️</span><h3 class="out-city">Sousse</h3><p class="out-tag">The Pearl of the Sahel</p></div>
+<ul class="out-points">
 <li>Enjoy the Mediterranean coastline, sandy beaches, and seaside views.</li>
 <li>Discover the historic Medina and its traditional streets and markets.</li>
 <li>Explore the marina, cafés, and lively waterfront atmosphere.</li>
 <li>Experience local culture, Tunisian hospitality, and unforgettable moments with AIESEC Medina.</li>
 </ul>
-<p>Discover Sousse with us — where history, sunshine, and seaside energy meet! 🇹🇳</p>
-<div class="bardo-cta"><a class="btn" href="#contact-us">Get in touch</a></div>
+<p class="out-close">Discover Sousse with us — where history, sunshine, and seaside energy meet! 🇹🇳</p>
+<div class="out-cta"><a href="#contact-us">Get in touch</a></div>
 </div>
 </div>
 </div>
 <button aria-label="Next outing" class="out-arrow out-next" type="button">›</button>
+<div class="out-footer"><div class="out-dots" role="tablist" aria-label="Choose an outing"></div><div class="out-count"><b id="outCur">01</b> / <span id="outTotal">11</span></div></div>
+<div class="out-progress" aria-hidden="true"><i id="outBar"></i></div>
+<div class="out-hint">Swipe, use the arrows, or pick a destination</div>
 </div>
-<div class="out-footer"><div class="out-dots" role="tablist" aria-label="Choose an outing"></div><div class="out-count"><b id="outCur">01</b> / <span id="outTotal">09</span></div></div>
-<div class="out-hint">SWIPE OR USE THE ARROWS TO EXPLORE</div>
 </section>
 <section id="opportunities">
 <h2>Opportunities</h2>
@@ -1096,13 +1159,17 @@ document.getElementById('check').addEventListener('click',function(){
     var track=wrap.querySelector('.out-track');
     var slides=Array.from(track.querySelectorAll('[data-out-slide]'));
     var prev=wrap.querySelector('.out-prev'), next=wrap.querySelector('.out-next');
-    var dotsBox=document.querySelector('#cities .out-dots');
+    var dotsBox=wrap.querySelector('.out-dots');
+    var bar=document.getElementById('outBar');
     var cur=document.getElementById('outCur'), total=document.getElementById('outTotal');
     var pad=function(n){return (n<10?'0':'')+n;};
     total.textContent=pad(slides.length);
     var dots=slides.map(function(s,i){
       var b=document.createElement('button'); b.type='button'; b.className='out-dot'; b.setAttribute('role','tab');
-      var h=s.querySelector('h3'); b.setAttribute('aria-label',h?h.textContent.trim():'Outing '+(i+1));
+      var h=s.querySelector('.out-city'), e=s.querySelector('.out-emoji');
+      var name=h?h.textContent.trim():'Outing '+(i+1);
+      b.setAttribute('aria-label',name);
+      b.textContent=(e?e.textContent.trim()+' ':'')+name;
       b.addEventListener('click',function(){go(i);}); dotsBox.appendChild(b); return b;
     });
     var active=-1;
@@ -1111,7 +1178,11 @@ document.getElementById('check').addEventListener('click',function(){
       slides.forEach(function(s,k){s.classList.toggle('is-active',k===i);});
       dots.forEach(function(d,k){d.classList.toggle('is-active',k===i);d.setAttribute('aria-selected',k===i);});
       cur.textContent=pad(i+1);
+      if(bar) bar.style.transform='scaleX('+((i+1)/slides.length)+')';
       prev.disabled=i===0; next.disabled=i===slides.length-1;
+      // keep the active tab in view inside the tab strip
+      var d=dots[i], box=dotsBox;
+      box.scrollTo({left:d.offsetLeft-(box.clientWidth-d.offsetWidth)/2,behavior:'smooth'});
     }
     function update(){
       var c=track.getBoundingClientRect().left+track.clientWidth/2, best=0, dist=1e9;
@@ -1125,6 +1196,8 @@ document.getElementById('check').addEventListener('click',function(){
     }
     prev.addEventListener('click',function(){go(active-1);});
     next.addEventListener('click',function(){go(active+1);});
+    // tapping a dimmed neighbour brings it to the centre
+    slides.forEach(function(s,i){s.addEventListener('click',function(e){if(i!==active){e.preventDefault();go(i);}},true);});
     track.addEventListener('scroll',function(){requestAnimationFrame(update);},{passive:true});
     track.addEventListener('keydown',function(e){
       if(e.key==='ArrowRight'){e.preventDefault();go(active+1);}
