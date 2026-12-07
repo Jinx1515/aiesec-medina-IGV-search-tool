@@ -107,6 +107,43 @@ h2::before{content:"";display:block;width:54px;height:5px;border-radius:99px;bac
 .oc summary{cursor:pointer;font-weight:700;color:var(--primary);text-align:center;margin-bottom:8px}
 .none{display:none;color:var(--muted);margin-top:14px}
 
+
+/* OPPORTUNITIES v2 */
+#opportunities .search{align-items:center}
+.op-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.op-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.op-chips::-webkit-scrollbar{display:none}
+.op-chip{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 .82rem "Plus Jakarta Sans",system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.op-chip:hover{border-color:var(--primary);color:var(--primary)}
+.op-chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.op-count{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap}
+#list.op-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:20px}
+.card.op{--ac:var(--primary);display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--border);background:var(--surface);box-shadow:0 4px 18px rgba(15,31,77,.06);position:relative;overflow:hidden;text-align:left;align-items:stretch}
+.card.op::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ac)}
+.grid>.card.op:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,31,77,.14)}
+.op-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.op-prog{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.03em;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,#fff)}
+.op-prog i{font-style:normal;font-size:1rem;line-height:1}
+.op-dur{font-size:.75rem;font-weight:700;color:var(--muted);background:var(--bg);padding:5px 10px;border-radius:999px}
+.card.op h3.op-title{margin:0;font-size:1.3rem;line-height:1.2;text-transform:capitalize;color:var(--primary-dark)}
+.op-org{display:flex;align-items:center;gap:8px;margin:-6px 0 0;font-size:.86rem;font-weight:600;color:var(--muted)}
+.op-org svg{width:15px;height:15px;flex:none;opacity:.7}
+.op-jd{margin:0;font-size:.88rem;line-height:1.6;color:var(--text)}
+.op-jd.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.op-jd.empty{color:var(--muted);font-style:italic}
+.op-more{align-self:flex-start;border:0;background:none;padding:0;margin:-8px 0 0;color:var(--ac);font:700 .82rem "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.op-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.op-stat{background:var(--bg);border-radius:14px;padding:10px 8px;text-align:center;min-width:0}
+.op-stat small{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.op-stat b{display:block;margin-top:2px;font-size:.92rem;color:var(--primary-dark);overflow-wrap:anywhere}
+.op-stat b.tbc{color:var(--muted);font-weight:600}
+.op-perk{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-bg);padding:8px 12px;border-radius:12px;margin:0}
+.op-perk.tbc{color:var(--muted);background:var(--bg)}
+.op-cta{display:block;text-align:center;padding:12px 18px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none;transition:background .2s,transform .2s}
+.op-cta:hover{background:var(--ac);transform:translateY(-1px)}
+.op-cta.off{background:var(--soft);color:var(--muted);pointer-events:none}
+@media(max-width:520px){#list.op-grid{grid-template-columns:1fr}.op-bar{flex-direction:column;align-items:stretch}.op-count{order:-1}}
+
 /* VISA */
 #result{display:none;margin-top:16px;padding:18px 22px;border-radius:18px;font-weight:600}
 #result.ok{display:block;background:var(--ok-bg);color:var(--ok)}
@@ -625,7 +662,7 @@ a, button, input, select, textarea, summary, [role="button"] {
 </div>
 <div class="out-slide" data-out-slide="" id="monastir" role="group" aria-roledescription="slide" aria-label="9 of 11">
 <div class="out-media">
-<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1V3QugQf96EB3Jm3hKAkUaQ0dmKQqwyNf/preview" title="AIESEC Medina outing in Monastir"></iframe></div>
+<div class="out-video"><iframe allow="autoplay; fullscreen" allowfullscreen="" class="outing-drive-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://drive.google.com/file/d/1YF5Qt5L9tU2zoj4o8YfTjzl0OoG1y3V7/preview" title="AIESEC Medina outing in Monastir"></iframe></div>
 <p class="out-desc">Discover Monastir, a beautiful seaside city where Mediterranean views meet centuries of history. From its welcoming waterfront to its remarkable heritage, Monastir offers a relaxing and memorable Tunisian escape.</p>
 </div>
 <div class="out-body">
@@ -686,10 +723,11 @@ a, button, input, select, textarea, summary, [role="button"] {
 <p class="lead">Browse all available projects in Tunisia, then open one on the official AIESEC platform to apply.</p>
 <div class="search">
 <input id="q" placeholder="Search (e.g. marketing, teaching, ATERA)" type="search"/>
-<select aria-label="Program" id="prog"><option value="">All programs</option></select>
+<select aria-label="Program" id="prog" hidden><option value="">All programs</option></select>
 </div>
-<div class="grid" id="list"></div>
-<p class="none" id="none">No opportunities match your search.</p>
+<div class="op-bar"><div class="op-chips" id="chips" role="group" aria-label="Filter by program"></div><span class="op-count" id="count"></span></div>
+<div class="grid op-grid" id="list"></div>
+<p class="none" id="none">No opportunities match your search. <button type="button" id="resetSearch" class="op-more" style="margin:0 0 0 6px">Clear filters</button></p>
 </section>
 <section id="application-process">
 <h2>🚀 Application Process:</h2>
@@ -1017,74 +1055,93 @@ a, button, input, select, textarea, summary, [role="button"] {
 })();
 
 var G=[
-["Scale Up","Marketing","Promoting the NGO’s initiatives and projects through social media, graphic design and video editing. Raising public awareness about environmental protection, the importance of green spaces and sustainable practices.","Association Zone Verte","1334398","Accommodation"],
-["Scale Up","Marketing","Promoting the association’s activities and initiatives in biology, medicine and scientific fields through social media content, graphic design and video editing. Raising awareness about health, medical and biological topics and scientific initiatives.","ATERA","1333538","Accommodation"],
-["Scale Up","Marketing","Promoting the association’s activities, events and initiatives through social media and creative content. Raising awareness about autism, supporting children with autism, and encouraging inclusion, understanding and acceptance within society.","Association Yacine","1329861","Accommodation"],
-["Scale Up","Marketing","Promoting the association’s events, cultural activities and initiatives through social media, graphic design and video editing. Creating engaging posters and visual content to raise awareness about Tunisian heritage, culture, traditions and the association’s projects and events.","Association Adam","1329864","Accommodation"],
-["Scale Up","Marketing","Promoting the NGO’s environmental projects, activities and initiatives through social media, graphic design and video editing. Raising awareness about environmental protection, sustainability, biodiversity and responsible practices.","Association Farah","1322938","Accommodation"],
-["Scale Up","Marketing","Promoting the NGO’s environmental projects, activities and initiatives through social media and creative content. Raising awareness about environmental protection, sustainability, biodiversity and responsible practices.","Réseau Enfant de la Terre","1323690","Accommodation"],
-["Scale Up","Marketing","Promoting the association’s projects, workshops, events and community initiatives through social media and creative content. Raising awareness about permaculture, sustainable agriculture, environmental protection and eco-friendly lifestyles.","Association Tunisienne de la Permaculture","1340671","Accommodation"],
-["Scale Up","IT","Designing and developing software applications, digital platforms and IT tools to support ATERA’s activities in biology, medicine and scientific research, facilitating data management, research processes and field operations.","ATERA","1333257","Accommodation"],
-["Scale Up","AI","Developing AI-powered solutions and data science models to support ATERA’s scientific and research initiatives. Applying machine learning, data analysis and artificial intelligence to process scientific data, automate analysis and address challenges in biology and medicine.","ATERA","1333250","Accommodation"],
-["Scale Up","Geomatics","Collection and processing of geospatial data, analysis and map creation using QGIS/ArcGIS, publication of interactive maps and preparation of technical reports.","AGEOS","","Accommodation"],
-["Scale Up","Business administration","Supporting the association’s daily administrative operations by organizing documents, managing records, preparing reports, coordinating activities and handling administrative tasks related to its projects. Close guidance from the team while developing practical administrative, organizational and management skills.","Association Tunisienne de la Permaculture","1340671","Accommodation"],
-["Scale Up","Accounting","Assisting the association with its accounting operations, including recording financial transactions, organizing invoices and receipts, tracking expenses, maintaining financial records and monitoring the accountability of projects. Hands-on experience in accounting and financial record management.","Association Tunisienne de la Permaculture","1340671","Accommodation"],
-["Scale Up","Law","Supporting the association with legal research and administrative matters related to permaculture, sustainable agriculture, environmental protection and food sovereignty. Tasks may include researching legislation, reviewing regulatory frameworks, preparing legal documents and exploring legal aspects of agricultural projects and local seed preservation.","Association Tunisienne de la Permaculture","1340671","Accommodation"],
-["Scale Up","Finance","Supporting the association’s financial management and project operations by assisting with budget preparation, financial planning, expense monitoring, resource allocation and financial reporting, while developing practical financial analysis and management skills.","Association Tunisienne de la Permaculture","1340671","Accommodation"],
-["Skill Up","IT","Providing training in fundamental IT skills for children aged 12–18.","Big Gap Academy","1334991","Accommodation + 1 meal"],
-["Heartbeat","Biochemistry","Participating in research activities related to clinical biochemistry and epigenetics, supporting laboratory work, sample processing and basic data analysis. Also assisting in reviewing scientific literature and contributing to research documentation.","ATERA","","Accommodation"],
-["Heartbeat","Nursing / Psychology","Providing daily care for elderly individuals and offering basic nursing assistance.","Association Farah pour l’intégration des enfants autistes","","Accommodation"],
-["Fingerprint","Arts / Sports / Cooking","Facilitating creative, artistic, sports and cooking activities for children with autism to encourage self-expression, creativity, physical development, social inclusion, teamwork, independence and essential life skills.","Association Yacine","1315386","Accommodation"],
-["Fingerprint","General","","Big Gap Academy","1334990","Accommodation + 1 meal"],
-["Global Classroom","Arabic","Teaching Arabic to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334401","Accommodation + 1 meal"],
-["Global Classroom","English","Teaching English to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334401","Accommodation + 1 meal"],
-["Global Classroom","French","Teaching French to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334401","Accommodation + 1 meal"],
-["Global Classroom","Spanish","Teaching Spanish to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334401","Accommodation + 1 meal"],
-["Global Classroom","Italian","Teaching Italian to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334406","Accommodation + 1 meal"],
-["Global Classroom","German","Teaching German to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334401","Accommodation + 1 meal"],
-["Global Classroom","Turkish","Teaching Turkish to children, focusing on developing their reading, writing, listening and speaking skills through interactive and engaging activities.","Big Gap Academy","1334853","Accommodation + 1 meal"],
-["Green Leaders","Environment","Agricultural workshops aimed at raising awareness about sustainability and environmental responsibility.","Réseau Enfant de la Terre","1323689","Accommodation"],
-["On the Map","Photography","Documenting the organization’s traditional products through photography and videography to enhance promotion and visibility.","Association Adam","1337018","Accommodation"],
-["Youth 4 Impact","SDGs","Conducting workshops on the Sustainable Development Goals (SDGs) with youth to raise awareness about the SDGs and their impact.","","1329073",""],
-["Raise Ur Voice","Gender equality","Raising awareness about gender equality and women’s rights through workshops and educational sessions.","","",""],
-["Equify","General","","","1329032",""]
+["Scale Up", "Marketing", "Promoting the NGO's initiatives, events, and projects through social media, graphic design, and video editing. Raising public awareness about environmental protection, the importance of green spaces, and sustainable practices.", "Association Zone Verte", "1334398", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Marketing", "Promoting the association's activities and initiatives in biology, medicine, and scientific fields through social media content, graphic design, and video editing. Raising awareness about health, medical and biological topics, and scientific initiatives.", "ATERA", "1333538", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Marketing", "Promoting the association's activities, events, and initiatives through social media and creative content. Raising awareness about autism, supporting children with autism, and encouraging inclusion, understanding, and acceptance within society.", "ASSOCIATION YACINE", "1329861", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Marketing", "Promoting the association's events, cultural activities, and initiatives through social media, graphic design, and video editing. Creating engaging posters and visual content to raise awareness about Tunisian heritage, culture, traditions, and the association's projects & events.", "ASSOCIATION ADAM", "1329864", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Marketing", "Promoting the NGO's environmental projects, activities, and initiatives through social media, graphic design, and video editing. Raising awareness about environmental protection, sustainability, biodiversity, and responsible practices.", "Association Farah", "1322938", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Marketing", "Promoting the NGO's environmental projects, activities, and initiatives through social media, graphic design, and video editing. Raising awareness about environmental protection, sustainability, biodiversity, and responsible practices.", "Reseau enfant de la terre", "1323690", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Marketing", "Promoting the association's projects, workshops, events, and community initiatives through social media and creative content. Raising awareness about permaculture, sustainable agriculture, environmental protection, and eco-friendly lifestyles.", "Association tunisienne de la permaculture", "1340671", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "IT", "Designing and developing software applications, digital platforms, and IT tools to support ATERA's activities in biology, medicine, and scientific research, facilitating data management, research processes, and field operations.", "ATERA", "1333257", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "AI", "Developing AI-powered solutions and data science models to support ATERA's scientific and research initiatives. Applying machine learning, data analysis, and artificial intelligence to process scientific data, automate analysis, and address challenges in biology and medicine.", "ATERA", "1333250", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Geomatics", "Collection and processing of geospatial data, analysis and map creation using QGIS/ArcGIS, publication of interactive maps, and preparation of technical reports.", "AGEOS", "", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Business administration", "Supporting the association's daily administrative operations by organizing documents, managing records, preparing reports, coordinating activities, and handling administrative tasks related to its projects and initiatives. The EP will work closely with the association's team, receiving guidance and support while developing practical administrative, organizational, and management skills.", "Association tunisienne de la permaculture", "1340671", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "Accounting", "Assisting the association with its accounting operations, including recording financial transactions, organizing invoices and receipts, tracking expenses, maintaining financial records, and monitoring the accountability of different projects and activities. The EP will be guided and supported by the association's team while gaining hands-on experience in accounting and financial record management.", "Association tunisienne de la permaculture", "1340671", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "LAW", "Supporting the association with legal research and administrative matters related to its activities in permaculture, sustainable agriculture, environmental protection, and food sovereignty. Tasks may include researching relevant legislation, reviewing regulatory frameworks, preparing legal documents, and exploring legal aspects of agricultural projects and local seed preservation. The EP will receive guidance and supervision from the association's team throughout the experience.", "Association tunisienne de la permaculture", "1340671", 300, "Flexible", "No", "Accommodation"],
+["Scale Up", "ARCHITECTURE", "", "", "1334258", 500, "", "", ""],
+["Scale Up", "Finance", "Supporting the association's financial management and project operations by assisting with budget preparation, financial planning, expense monitoring, resource allocation, and financial reporting. The EP will work alongside the association's team and relevant project managers to support the financial aspects of ongoing initiatives while developing practical financial analysis and management skills.", "Association tunisienne de la permaculture", "1340671", 300, "Flexible", "No", "Accommodation"],
+["Skill Up", "IT", "Providing training in fundamental IT skills for children aged 12–18.", "Big gap academy", "1334991", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Heartbeat", "biochemistry", "The intern will participate in research activities related to clinical biochemistry and epigenetics, supporting laboratory work, sample processing, and basic data analysis. They will also assist in reviewing scientific literature and contributing to research documentation.", "ATERA", "1333249", 300, "Flexible", "No", "Accommodation"],
+["Heartbeat", "nursing / Psycology", "Providing daily care for elderly individuals and offering basic nursing assistance.", "Association Farah pour l'intégration des enfants autistes", "1333765", 300, "Flexible", "No", "Accommodation"],
+["Fingerprint", "arts / sports / cooking", "Facilitating creative, artistic, sports, and cooking activities for children with autism to encourage self-expression, creativity, physical development, social inclusion, teamwork, independence, and essential life skills.", "ASSOCIATION YACINE", "1315386", 300, "Flexible", "No", "Accommodation"],
+["Fingerprint", "General", "", "Big gap academy", "1334990", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "Arabic", "Teaching arabic to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334401", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "english", "Teaching English to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334401", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "french", "Teaching French to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334401", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "spanish", "Teaching spanish to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334401", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "italian", "Teaching Italian to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334406", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "deutsh", "Teaching deutsh to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334401", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Global Classroom", "turkish", "Teaching turkish to children, focusing on developing their reading, writing, listening, and speaking skills through interactive and engaging activities.", "Big gap academy", "1334853", 300, "Flexible", "No", "Accommodation + 1 meal"],
+["Green Leaders", "enviroment", "Agricultural workshops aimed at raising awareness about sustainability and environmental responsibility.", "Reseau enfant de la terre", "1323689", 300, "Flexible", "No", "Accommodation"],
+["On the map", "photography", "Documenting the organization's traditional products through photography and videography to enhance promotion and visibility.", "ADAM", "1337018", 300, "Flexible", "No", "Accommodation"],
+["youth for impact", "sdgs", "Conducting workshops on the Sustainable Development Goals (SDGs) with youth to raise awareness about the SDGs and their importance.", "", "1329073", "", "", "", ""],
+["raise ur voice", "gender equality", "Raising awareness about gender equality and women's rights through workshops and educational sessions.", "", "", "", "", "", ""],
+["Equify", "General", "", "", "1329032", "", "", "", ""]
 ];
 var list=document.getElementById('list'),progSel=document.getElementById('prog');
 var progs=[];G.forEach(function(g){if(progs.indexOf(g[0])<0)progs.push(g[0]);});
 progs.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;progSel.appendChild(o);});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
-var ICON={"Scale Up":"🔍","Skill Up":"💻","Heartbeat":"❤️","Fingerprint":"🎨","Global Classroom":"🎓","Green Leaders":"🌱","On the Map":"📍","Youth 4 Impact":"✨","Raise Ur Voice":"📣","Equify":"⚖️"};
+var ICON={"Scale Up":"🔍","Skill Up":"💻","Heartbeat":"❤️","Fingerprint":"🎨","Global Classroom":"🎓","Green Leaders":"🌱","On the map":"📍","youth for impact":"✨","raise ur voice":"📣","Equify":"⚖️"};
+var COLOR={"Scale Up":"#1d6fe8","Skill Up":"#7c3aed","Heartbeat":"#e11d48","Fingerprint":"#ef7d3c","Global Classroom":"#0ea5e9","Green Leaders":"#16a34a","On the map":"#d97706","youth for impact":"#9333ea","raise ur voice":"#db2777","Equify":"#0f766e"};
+function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]+/g,' ').replace(/\s+/g,' ').trim();}
+var PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>';
+function stat(label,val){var d=el('div','op-stat');d.appendChild(el('small','',label));var b=el('b',val?'':'tbc',val||'TBC');d.appendChild(b);return d;}
 G.forEach(function(g){
-  var c=el('div','card oc');c.setAttribute('data-prog',g[0]);
-  c.setAttribute('data-text',(g.join(' ')).toLowerCase());
-  c.appendChild(el('div','ico',ICON[g[0]]||'🌍'));
-  c.appendChild(el('h3','',g[0]+' [4–6 weeks]'));
-  c.appendChild(el('p','field',g[1]));
-  if(g[3]){
-    var ul=el('ul','rows');
-    [['Organisation',g[3]],['Accommodation',g[5]],['Fee','300 TND'],['Slots','Flexible'],['Transportation','No']].forEach(function(m){
-      var li=el('li');li.appendChild(el('span','',m[0]+':'));li.appendChild(el('span','',m[1]));ul.appendChild(li);
-    });
-    c.appendChild(ul);
-  }
-  if(g[2]){
-    var d=el('details');d.appendChild(el('summary','','Details'));d.appendChild(el('div','',g[2]));c.appendChild(d);
-  }
-  var l=el('div','btns');
-  var a=el('a','',g[4]?'Apply':'Link coming soon');
-  if(g[4]){a.href='https://aiesec.org/opportunity/global-volunteer/'+g[4];a.target='_blank';a.rel='noopener';}else{a.className='off';}
-  l.appendChild(a);c.appendChild(l);list.appendChild(c);
+  var c=el('div','card op');c.setAttribute('data-prog',g[0]);
+  c.setAttribute('data-text',norm([g[0],g[1],g[2],g[3],g[8]].join(' ')));
+  c.style.setProperty('--ac',COLOR[g[0]]||'#1d6fe8');
+  var top=el('div','op-top');
+  var pr=el('span','op-prog');pr.appendChild(el('i','',ICON[g[0]]||'🌍'));pr.appendChild(document.createTextNode(g[0]));
+  top.appendChild(pr);top.appendChild(el('span','op-dur','4–6 weeks'));c.appendChild(top);
+  c.appendChild(el('h3','op-title',g[1]));
+  if(g[3]){var o=el('p','op-org');o.insertAdjacentHTML('beforeend',PIN);o.appendChild(document.createTextNode(g[3]));c.appendChild(o);}
+  var jd=el('p','op-jd'+(g[2]?' clamp':' empty'),g[2]||'Project description coming soon.');
+  c.appendChild(jd);
+  if(g[2]&&g[2].length>130){
+    var m=el('button','op-more','Read more');m.type='button';m.setAttribute('aria-expanded','false');
+    m.addEventListener('click',function(){var open=jd.classList.toggle('clamp')===false;m.textContent=open?'Show less':'Read more';m.setAttribute('aria-expanded',open?'true':'false');});
+    c.appendChild(m);
+  }else if(g[2]){jd.classList.remove('clamp');}
+  var st=el('div','op-stats');
+  st.appendChild(stat('Fee',g[5]!==''?g[5]+' TND':''));
+  st.appendChild(stat('Slots',g[6]));
+  st.appendChild(stat('Transport',g[7]));
+  c.appendChild(st);
+  var pk=el('p','op-perk'+(g[8]?'':' tbc'),(g[8]?'🏠 ':'')+(g[8]||'Benefits to be confirmed'));
+  c.appendChild(pk);
+  var a=el('a','op-cta',g[4]?'Apply on AIESEC':'Link coming soon');
+  if(g[4]){a.href='https://aiesec.org/opportunity/global-volunteer/'+g[4];a.target='_blank';a.rel='noopener noreferrer';}
+  else{a.className='op-cta off';}
+  c.appendChild(a);list.appendChild(c);
 });
+var chipBox=document.getElementById('chips'),countEl=document.getElementById('count');
+function mkChip(label,val){var b=el('button','op-chip',label);b.type='button';b.setAttribute('data-val',val);b.setAttribute('aria-pressed',val===''?'true':'false');b.addEventListener('click',function(){progSel.value=val;filt();});chipBox.appendChild(b);}
+mkChip('All','');progs.forEach(function(p){mkChip((ICON[p]||'')+' '+p,p);});
 function filt(){
-  var v=document.getElementById('q').value.trim().toLowerCase(),p=progSel.value,shown=0;
+  var terms=norm(document.getElementById('q').value).split(' ').filter(Boolean),p=progSel.value,shown=0;
   list.querySelectorAll('.card').forEach(function(c){
-    var ok=c.getAttribute('data-text').indexOf(v)!==-1&&(!p||c.getAttribute('data-prog')===p);
+    var t=c.getAttribute('data-text');var ok=terms.every(function(w){return t.indexOf(w)!==-1;})&&(!p||c.getAttribute('data-prog')===p);
     c.style.display=ok?'':'none';if(ok)shown++;
   });
+  chipBox.querySelectorAll('.op-chip').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-val')===p?'true':'false');});
+  countEl.textContent=shown+(shown===1?' opportunity':' opportunities');
   document.getElementById('none').style.display=shown?'none':'block';
 }
 document.getElementById('q').addEventListener('input',filt);
 progSel.addEventListener('change',filt);
+document.getElementById('resetSearch').addEventListener('click',function(){document.getElementById('q').value='';progSel.value='';filt();});
+filt();
 
 var all=["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo (Republic)","Congo (Democratic Republic)","Costa Rica","Côte d’Ivoire","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","São Tomé and Príncipe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
 var free=["Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Australia","Austria","Bahrain","Barbados","Belgium","Benin","Bosnia and Herzegovina","Brazil","Brunei","Bulgaria","Burkina Faso","Cabo Verde","Canada","Chile","Comoros","Costa Rica","Côte d’Ivoire","Croatia","Denmark","Equatorial Guinea","Estonia","Fiji","Finland","France","Gabon","Gambia","Germany","Greece","Guinea","Guinea-Bissau","Honduras","Hong Kong","Hungary","Iceland","Ireland","Italy","Japan","Jordan","Kiribati","Kuwait","Latvia","Libya","Liechtenstein","Lithuania","Luxembourg","Malaysia","Maldives","Mali","Malta","Mauritania","Mauritius","Mexico","Moldova","Monaco","Montenegro","Morocco","Namibia","Netherlands","New Zealand","Niger","North Macedonia","Norway","Oman","Poland","Portugal","Qatar","Romania","Russia","Saint Kitts and Nevis","Saint Lucia","San Marino","Saudi Arabia","Senegal","Serbia","Seychelles","Singapore","Slovenia","Solomon Islands","South Africa","South Korea","Spain","Sweden","Switzerland","Turkey","United Arab Emirates","United Kingdom","United States","Vatican City"];
